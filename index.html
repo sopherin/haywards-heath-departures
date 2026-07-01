@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Live departures between Haywards Heath and City Thameslink.">
+  <meta name="theme-color" content="#101827">
+  <title>Haywards Heath - City Thameslink Live Departures</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#boards">Skip to departure boards</a>
+
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">National Rail live departure applet</p>
+      <h1>Haywards Heath <span aria-hidden="true">&harr;</span> City Thameslink</h1>
+      <p class="lede">Auto-refreshing boards for trains that call at the destination station.</p>
+    </div>
+    <div class="header-actions">
+      <button class="button ghost" id="refreshNow" type="button">Refresh now</button>
+      <button class="button" id="openSettings" type="button">Settings</button>
+    </div>
+  </header>
+
+  <main class="layout" id="boards">
+    <section class="status-card" aria-live="polite">
+      <div>
+        <p class="label">Last updated</p>
+        <p class="status-value" id="lastUpdated">Not loaded yet</p>
+      </div>
+      <div>
+        <p class="label">Next refresh</p>
+        <p class="status-value" id="nextRefresh">--</p>
+      </div>
+      <div>
+        <p class="label">Data endpoint</p>
+        <p class="status-value mono" id="endpointLabel">--</p>
+      </div>
+    </section>
+
+    <section class="boards-grid" id="routeBoards" aria-label="Live departure boards"></section>
+
+    <section class="notice">
+      <h2>Data note</h2>
+      <p>
+        This app fetches a full departure board for each origin station, expands service calling points, and filters locally for trains that call at the destination. This is important because City Thameslink and Haywards Heath are often intermediate stops rather than train termini.
+      </p>
+      <p>
+        No API token is included in this repository. Use Settings to store a token in your browser for personal testing, or use a Huxley-compatible endpoint with the National Rail token configured server-side.
+      </p>
+    </section>
+  </main>
+
+  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" class="settings-panel" id="settingsForm">
+      <div class="settings-header">
+        <div>
+          <p class="eyebrow">Applet settings</p>
+          <h2 id="settingsTitle">Live data connection</h2>
+        </div>
+        <button class="icon-button" value="cancel" aria-label="Close settings" type="submit">&times;</button>
+      </div>
+
+      <label>
+        Huxley-compatible API base URL
+        <input id="apiBase" name="apiBase" autocomplete="url" inputmode="url" placeholder="https://huxley2.azurewebsites.net">
+      </label>
+
+      <label>
+        Access token, optional
+        <input id="accessToken" name="accessToken" autocomplete="off" spellcheck="false" placeholder="Leave blank if your endpoint has server-side credentials">
+      </label>
+      <p class="hint">
+        A token saved here is stored only in this browser's localStorage and is sent as a query parameter to the endpoint. Do not commit a real token to config.js.
+      </p>
+
+      <div class="form-grid">
+        <label>
+          Refresh interval, seconds
+          <input id="refreshSeconds" name="refreshSeconds" type="number" min="20" max="600" step="5">
+        </label>
+        <label>
+          Time window, minutes
+          <input id="timeWindowMinutes" name="timeWindowMinutes" type="number" min="15" max="120" step="5">
+        </label>
+        <label>
+          Station board rows to scan
+          <input id="stationBoardRows" name="stationBoardRows" type="number" min="10" max="149" step="1">
+        </label>
+      </div>
+
+      <div class="checkbox-line">
+        <input id="enrichServices" name="enrichServices" type="checkbox">
+        <label for="enrichServices">Fetch service details when calling points are missing from the board response.</label>
+      </div>
+
+      <div class="settings-actions">
+        <button class="button ghost" id="resetSettings" type="button">Reset</button>
+        <button class="button ghost" value="cancel" type="submit">Cancel</button>
+        <button class="button" id="saveSettings" value="default" type="button">Save and refresh</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="boardTemplate">
+    <article class="board-card">
+      <div class="board-header">
+        <div>
+          <p class="direction"></p>
+          <h2></h2>
+        </div>
+        <p class="board-meta"></p>
+      </div>
+      <div class="board-error" hidden></div>
+      <div class="message-list" hidden></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Departs</th>
+              <th scope="col">Expected</th>
+              <th scope="col">Platform</th>
+              <th scope="col">Train destination</th>
+              <th scope="col">Arrives at target</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="empty-state" hidden>No matching live departures found in the selected time window.</p>
+    </article>
+  </template>
+
+  <footer class="site-footer">
+    <p>Uses National Rail Darwin live running information through a Huxley-compatible JSON endpoint.</p>
+  </footer>
+</body>
+</html>

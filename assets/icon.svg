@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Train departure board icon">
+  <rect width="512" height="512" rx="112" fill="#0b1020"/>
+  <rect x="80" y="96" width="352" height="256" rx="40" fill="#16213a" stroke="#9fcdff" stroke-width="16"/>
+  <rect x="112" y="136" width="288" height="48" rx="12" fill="#d7ecff" opacity="0.95"/>
+  <rect x="112" y="216" width="196" height="34" rx="10" fill="#9fcdff" opacity="0.9"/>
+  <rect x="112" y="276" width="248" height="34" rx="10" fill="#9fcdff" opacity="0.65"/>
+  <path d="M174 404h164" stroke="#d7ecff" stroke-width="28" stroke-linecap="round"/>
+  <path d="M210 354l-42 70M302 354l42 70" stroke="#d7ecff" stroke-width="22" stroke-linecap="round"/>
+</svg>

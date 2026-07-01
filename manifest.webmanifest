@@ -1,0 +1,17 @@
+{
+  "name": "Haywards Heath - City Thameslink Live Departures",
+  "short_name": "HHE-CTK Departures",
+  "description": "Live departures between Haywards Heath and City Thameslink.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
